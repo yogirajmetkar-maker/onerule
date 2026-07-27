@@ -579,3 +579,136 @@ button:hover {
         max-width: 90vw;
     }
 }
+
+/* =====================================
+   FINAL LEADERBOARD MOBILE FIX
+===================================== */
+
+.leaderboard-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#leaderboardList {
+    width: 100%;
+}
+
+.leaderboard-row {
+    width: 100%;
+
+    display: grid !important;
+
+    grid-template-columns:
+        40px
+        minmax(0, 1fr)
+        90px;
+
+    column-gap: 12px;
+
+    align-items: center;
+
+    padding: 17px 15px;
+    margin-bottom: 8px;
+
+    background: #111;
+
+    border: 1px solid #222;
+    border-radius: 8px;
+}
+
+.leaderboard-row:first-child {
+    border-color: #ff3030;
+}
+
+
+/* RANK */
+
+.leaderboard-row .rank {
+    width: auto;
+
+    text-align: left;
+
+    color: #777;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+/* USERNAME */
+
+.leaderboard-row .leaderboard-name {
+    width: 100%;
+    min-width: 0;
+
+    text-align: left;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* SCORE */
+
+.leaderboard-row .leaderboard-score {
+    width: 90px;
+
+    text-align: right;
+
+    color: #ff3030;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   PHONE
+===================================== */
+
+@media (max-width: 480px) {
+
+    #leaderboardScreen {
+        width: 94vw;
+    }
+
+    .leaderboard-container {
+        width: 100%;
+    }
+
+    .leaderboard-row {
+
+        grid-template-columns:
+            32px
+            minmax(0, 1fr)
+            70px;
+
+        column-gap: 8px;
+
+        padding: 15px 10px;
+    }
+
+    .leaderboard-row .rank {
+        font-size: 13px;
+    }
+
+    .leaderboard-row .leaderboard-name {
+        font-size: 13px;
+    }
+
+    .leaderboard-row .leaderboard-score {
+        width: 70px;
+
+        font-size: 13px;
+
+        text-align: right;
+    }
+}

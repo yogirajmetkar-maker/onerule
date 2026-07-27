@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    >
 
     <title>OneRule | Don't Touch Red</title>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <!-- v=4 forces browser to load latest CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
+
 <body>
 
-<!-- LANDING SCREEN -->
+
+<!-- =========================
+     LANDING SCREEN
+========================= -->
+
 <div class="container" id="homeScreen">
 
     <div class="brand">
         <span>ONE</span>RULE
     </div>
 
-    <div class="challenge-number">CHALLENGE #001</div>
+    <div class="challenge-number">
+        CHALLENGE #001
+    </div>
 
     <h1>
         DON'T TOUCH
@@ -28,16 +41,22 @@
         One rule. Survive as long as you can.
     </p>
 
-    <button id="startBtn">START CHALLENGE</button>
+    <button id="startBtn">
+        START CHALLENGE
+    </button>
 
     <p class="record">
-        YOUR BEST: <span id="bestScore">0.00</span>s
+        YOUR BEST:
+        <span id="bestScore">0.00</span>s
     </p>
 
 </div>
 
 
-<!-- USERNAME SCREEN -->
+<!-- =========================
+     USERNAME SCREEN
+========================= -->
+
 <div id="usernameScreen">
 
     <div class="brand">
@@ -48,7 +67,9 @@
         CHALLENGE #001
     </div>
 
-    <h2>WHO ARE YOU?</h2>
+    <h2>
+        WHO ARE YOU?
+    </h2>
 
     <p class="description">
         Pick a name for the leaderboard.
@@ -75,20 +96,27 @@
 </div>
 
 
-<!-- GAME SCREEN -->
+<!-- =========================
+     GAME SCREEN
+========================= -->
+
 <div id="gameScreen">
 
     <div class="game-header">
-        <span>DON'T TOUCH RED</span>
+
+        <span>
+            DON'T TOUCH RED
+        </span>
 
         <span id="timer">
             0.00
         </span>
+
     </div>
+
 
     <div id="gameArea">
 
-        <!-- PLAYER -->
         <div id="player"></div>
 
     </div>
@@ -96,29 +124,50 @@
 </div>
 
 
-<!-- GAME OVER SCREEN -->
+<!-- =========================
+     GAME OVER SCREEN
+========================= -->
+
 <div id="gameOver">
 
     <p class="small-title">
         CHALLENGE FAILED
     </p>
 
-    <h2>YOU TOUCHED RED.</h2>
+    <h2>
+        YOU TOUCHED RED.
+    </h2>
+
 
     <div class="final-score">
-        <span id="finalScore">0.00</span>s
+
+        <span id="finalScore">
+            0.00
+        </span>s
+
     </div>
+
 
     <p id="bestMessage"></p>
 
+
     <div class="rank-box">
-        <p>GLOBAL RANK</p>
-        <div id="globalRank">#--</div>
+
+        <p>
+            GLOBAL RANK
+        </p>
+
+        <div id="globalRank">
+            #--
+        </div>
+
     </div>
+
 
     <button id="retryBtn">
         TRY AGAIN
     </button>
+
 
     <button id="leaderboardBtn">
         VIEW LEADERBOARD
@@ -126,22 +175,38 @@
 
 </div>
 
-<!-- LEADERBOARD SCREEN -->
+
+<!-- =========================
+     LEADERBOARD SCREEN
+========================= -->
+
 <div id="leaderboardScreen">
 
     <div class="brand">
         <span>ONE</span>RULE
     </div>
 
+
     <div class="challenge-number">
         GLOBAL LEADERBOARD
     </div>
 
-    <h2>TOP PLAYERS 🏆</h2>
 
-    <div id="leaderboardList">
-        Loading...
+    <h2>
+        TOP PLAYERS 🏆
+    </h2>
+
+
+    <!-- Dedicated leaderboard container -->
+
+    <div class="leaderboard-container">
+
+        <div id="leaderboardList">
+            Loading...
+        </div>
+
     </div>
+
 
     <button id="playAgainBtn">
         PLAY AGAIN
@@ -149,7 +214,11 @@
 
 </div>
 
-<script src="/js/game.js"></script>
+
+<!-- v=4 forces browser to load latest JS -->
+
+<script src="/js/game.js?v=4"></script>
 
 </body>
+
 </html>
