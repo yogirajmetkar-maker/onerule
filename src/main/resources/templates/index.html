@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OneRule | Don't Touch Red</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- LANDING SCREEN -->
+<div class="container" id="homeScreen">
+
+    <div class="brand">
+        <span>ONE</span>RULE
+    </div>
+
+    <div class="challenge-number">CHALLENGE #001</div>
+
+    <h1>
+        DON'T TOUCH
+        <span class="red-text">RED</span>
+    </h1>
+
+    <p class="description">
+        One rule. Survive as long as you can.
+    </p>
+
+    <button id="startBtn">START CHALLENGE</button>
+
+    <p class="record">
+        YOUR BEST: <span id="bestScore">0.00</span>s
+    </p>
+
+</div>
+
+
+<!-- USERNAME SCREEN -->
+<div id="usernameScreen">
+
+    <div class="brand">
+        <span>ONE</span>RULE
+    </div>
+
+    <div class="challenge-number">
+        CHALLENGE #001
+    </div>
+
+    <h2>WHO ARE YOU?</h2>
+
+    <p class="description">
+        Pick a name for the leaderboard.
+    </p>
+
+    <input
+            type="text"
+            id="usernameInput"
+            placeholder="Enter username"
+            maxlength="15"
+            autocomplete="off"
+    >
+
+    <p id="usernameError"></p>
+
+    <button id="continueBtn">
+        LET'S GO
+    </button>
+
+    <p class="no-account">
+        No account required.
+    </p>
+
+</div>
+
+
+<!-- GAME SCREEN -->
+<div id="gameScreen">
+
+    <div class="game-header">
+        <span>DON'T TOUCH RED</span>
+
+        <span id="timer">
+            0.00
+        </span>
+    </div>
+
+    <div id="gameArea">
+
+        <!-- PLAYER -->
+        <div id="player"></div>
+
+    </div>
+
+</div>
+
+
+<!-- GAME OVER SCREEN -->
+<div id="gameOver">
+
+    <p class="small-title">
+        CHALLENGE FAILED
+    </p>
+
+    <h2>YOU TOUCHED RED.</h2>
+
+    <div class="final-score">
+        <span id="finalScore">0.00</span>s
+    </div>
+
+    <p id="bestMessage"></p>
+
+    <div class="rank-box">
+        <p>GLOBAL RANK</p>
+        <div id="globalRank">#--</div>
+    </div>
+
+    <button id="retryBtn">
+        TRY AGAIN
+    </button>
+
+    <button id="leaderboardBtn">
+        VIEW LEADERBOARD
+    </button>
+
+</div>
+
+<!-- LEADERBOARD SCREEN -->
+<div id="leaderboardScreen">
+
+    <div class="brand">
+        <span>ONE</span>RULE
+    </div>
+
+    <div class="challenge-number">
+        GLOBAL LEADERBOARD
+    </div>
+
+    <h2>TOP PLAYERS 🏆</h2>
+
+    <div id="leaderboardList">
+        Loading...
+    </div>
+
+    <button id="playAgainBtn">
+        PLAY AGAIN
+    </button>
+
+</div>
+
+<script src="/js/game.js"></script>
+
+</body>
+</html>

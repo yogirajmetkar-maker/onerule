@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 50px;
+}
+
+.brand span {
+    color: #ff3030;
+}
+
+.challenge-number {
+    color: #777;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 0.95;
+    max-width: 750px;
+}
+
+.red-text {
+    display: block;
+    color: #ff3030;
+}
+
+.description {
+    margin-top: 25px;
+    color: #888;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 40px;
+
+    background: #ff3030;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 18px 40px;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.record {
+    margin-top: 25px;
+    color: #555;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* --------------------
+   GAME
+-------------------- */
+
+#gameScreen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+}
+
+.game-header {
+    max-width: 1000px;
+    margin: auto;
+    height: 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#timer {
+    font-size: 28px;
+    color: white;
+}
+
+#gameArea {
+    width: min(1000px, 95vw);
+    height: 75vh;
+
+    margin: auto;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #252525;
+    border-radius: 12px;
+
+    background: #101010;
+
+    cursor: crosshair;
+
+    touch-action: none;
+    user-select: none;
+}
+
+
+/* PLAYER */
+
+#player {
+    width: 22px;
+    height: 22px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+
+/* ENEMIES */
+
+.enemy {
+    width: 35px;
+    height: 35px;
+
+    background: #ff3030;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    box-shadow: 0 0 20px rgba(255,48,48,0.5);
+}
+
+
+/* GAME OVER */
+
+#gameOver {
+    display: none;
+
+    text-align: center;
+}
+
+.small-title {
+    color: #ff3030;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+#gameOver h2 {
+    font-size: clamp(35px, 6vw, 70px);
+}
+
+.final-score {
+    font-size: 55px;
+    font-weight: bold;
+
+    margin-top: 25px;
+}
+
+#bestMessage {
+    margin-top: 15px;
+
+    color: #888;
+
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.difficulty-warning {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: clamp(35px, 7vw, 70px);
+    font-weight: 900;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    letter-spacing: 5px;
+
+    pointer-events: none;
+
+    animation: warningAnimation 1s ease forwards;
+
+    z-index: 20;
+}
+
+@keyframes warningAnimation {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* =========================
+   USERNAME SCREEN
+========================= */
+
+#usernameScreen {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+#usernameScreen h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-top: 20px;
+}
+
+#usernameInput {
+    display: block;
+
+    width: min(350px, 85vw);
+
+    margin: 35px auto 0;
+    padding: 17px 20px;
+
+    background: #111;
+    color: white;
+
+    border: 1px solid #333;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 16px;
+    text-align: center;
+}
+
+#usernameInput:focus {
+    border-color: #ff3030;
+}
+
+#usernameInput::placeholder {
+    color: #555;
+}
+
+#usernameError {
+    height: 20px;
+
+    margin-top: 10px;
+
+    color: #ff3030;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#continueBtn {
+    margin-top: 15px;
+}
+
+.no-account {
+    margin-top: 20px;
+
+    color: #555;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+#leaderboardScreen {
+    display: none;
+    text-align: center;
+    width: min(500px, 90vw);
+}
+
+#leaderboardScreen h2 {
+    font-size: clamp(30px, 5vw, 50px);
+    margin: 20px 0 30px;
+}
+
+#leaderboardList {
+    width: 100%;
+}
+
+.leaderboard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 20px;
+    margin-bottom: 8px;
+
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+}
+
+.leaderboard-row:first-child {
+    border-color: #ff3030;
+}
+
+.rank {
+    width: 45px;
+
+    color: #777;
+
+    font-weight: bold;
+    text-align: left;
+}
+
+.leaderboard-name {
+    flex: 1;
+
+    text-align: left;
+    font-weight: bold;
+}
+
+.leaderboard-score {
+    color: #ff3030;
+    font-weight: bold;
+}
+
+.empty-leaderboard {
+    color: #777;
+    padding: 30px;
+}
+
+.rank-box {
+    margin: 30px auto 5px;
+    padding: 18px;
+
+    width: 220px;
+
+    background: #111;
+    border: 1px solid #252525;
+    border-radius: 10px;
+}
+
+.rank-box p {
+    color: #666;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-bottom: 8px;
+}
+
+#globalRank {
+    color: #ff3030;
+
+    font-size: 38px;
+    font-weight: 900;
+}
