@@ -20,6 +20,11 @@ body {
     padding: 30px;
 }
 
+
+/* =========================
+   BRAND
+========================= */
+
 .brand {
     font-size: 22px;
     font-weight: 900;
@@ -55,6 +60,11 @@ h1 {
     font-size: 16px;
 }
 
+
+/* =========================
+   BUTTONS
+========================= */
+
 button {
     margin-top: 40px;
 
@@ -86,9 +96,10 @@ button:hover {
     letter-spacing: 2px;
 }
 
-/* --------------------
+
+/* =========================
    GAME
--------------------- */
+========================= */
 
 #gameScreen {
     display: none;
@@ -136,7 +147,9 @@ button:hover {
 }
 
 
-/* PLAYER */
+/* =========================
+   PLAYER
+========================= */
 
 #player {
     width: 22px;
@@ -153,11 +166,13 @@ button:hover {
 
     transform: translate(-50%, -50%);
 
-    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
 }
 
 
-/* ENEMIES */
+/* =========================
+   ENEMIES
+========================= */
 
 .enemy {
     width: 35px;
@@ -169,16 +184,19 @@ button:hover {
 
     position: absolute;
 
-    box-shadow: 0 0 20px rgba(255,48,48,0.5);
+    box-shadow: 0 0 20px rgba(255, 48, 48, 0.5);
 }
 
 
-/* GAME OVER */
+/* =========================
+   GAME OVER
+========================= */
 
 #gameOver {
     display: none;
-
     text-align: center;
+
+    width: min(500px, 92vw);
 }
 
 .small-title {
@@ -209,6 +227,11 @@ button:hover {
     letter-spacing: 2px;
     font-size: 12px;
 }
+
+
+/* =========================
+   DIFFICULTY WARNING
+========================= */
 
 .difficulty-warning {
     position: absolute;
@@ -249,6 +272,7 @@ button:hover {
         transform: translate(-50%, -50%) scale(1.2);
     }
 }
+
 
 /* =========================
    USERNAME SCREEN
@@ -317,6 +341,7 @@ button:hover {
     letter-spacing: 2px;
 }
 
+
 /* =========================
    LEADERBOARD
 ========================= */
@@ -324,7 +349,8 @@ button:hover {
 #leaderboardScreen {
     display: none;
     text-align: center;
-    width: min(500px, 90vw);
+
+    width: min(500px, 92vw);
 }
 
 #leaderboardScreen h2 {
@@ -336,15 +362,29 @@ button:hover {
     width: 100%;
 }
 
+
+/*
+    GRID prevents usernames and scores
+    from overlapping on small screens.
+*/
+
 .leaderboard-row {
-    display: flex;
+    display: grid;
+
+    grid-template-columns:
+        45px
+        minmax(0, 1fr)
+        auto;
+
     align-items: center;
-    justify-content: space-between;
+
+    gap: 10px;
 
     padding: 17px 20px;
     margin-bottom: 8px;
 
     background: #111;
+
     border: 1px solid #222;
     border-radius: 8px;
 }
@@ -354,30 +394,43 @@ button:hover {
 }
 
 .rank {
-    width: 45px;
-
     color: #777;
 
     font-weight: bold;
     text-align: left;
+
+    white-space: nowrap;
 }
 
 .leaderboard-name {
-    flex: 1;
+    min-width: 0;
 
     text-align: left;
     font-weight: bold;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .leaderboard-score {
     color: #ff3030;
+
     font-weight: bold;
+
+    white-space: nowrap;
+    text-align: right;
 }
 
 .empty-leaderboard {
     color: #777;
     padding: 30px;
 }
+
+
+/* =========================
+   GLOBAL RANK
+========================= */
 
 .rank-box {
     margin: 30px auto 5px;
@@ -386,6 +439,7 @@ button:hover {
     width: 220px;
 
     background: #111;
+
     border: 1px solid #252525;
     border-radius: 10px;
 }
@@ -404,4 +458,124 @@ button:hover {
 
     font-size: 38px;
     font-weight: 900;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    body {
+        min-height: 100dvh;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .brand {
+        margin-bottom: 35px;
+    }
+
+
+    /* GAME */
+
+    #gameScreen {
+        padding: 10px;
+        height: 100dvh;
+    }
+
+    .game-header {
+        height: 55px;
+        padding: 0 5px;
+
+        font-size: 12px;
+    }
+
+    #timer {
+        font-size: 23px;
+    }
+
+    #gameArea {
+        width: 95vw;
+        height: calc(100dvh - 85px);
+    }
+
+
+    /* GAME OVER */
+
+    #gameOver {
+        width: 92vw;
+        padding: 20px 0;
+    }
+
+    #gameOver h2 {
+        font-size: 38px;
+    }
+
+    .final-score {
+        font-size: 48px;
+    }
+
+    .rank-box {
+        width: 200px;
+        margin-top: 25px;
+    }
+
+
+    /* LEADERBOARD */
+
+    #leaderboardScreen {
+        width: 92vw;
+
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    #leaderboardScreen .brand {
+        margin-bottom: 35px;
+    }
+
+    #leaderboardScreen h2 {
+        font-size: 34px;
+
+        margin-bottom: 25px;
+    }
+
+    .leaderboard-row {
+
+        grid-template-columns:
+            38px
+            minmax(0, 1fr)
+            auto;
+
+        gap: 8px;
+
+        padding: 15px 12px;
+    }
+
+    .rank {
+        font-size: 14px;
+    }
+
+    .leaderboard-name {
+        font-size: 14px;
+    }
+
+    .leaderboard-score {
+        font-size: 14px;
+    }
+
+
+    /* BUTTONS */
+
+    button {
+        padding: 16px 28px;
+
+        font-size: 13px;
+
+        max-width: 90vw;
+    }
 }
